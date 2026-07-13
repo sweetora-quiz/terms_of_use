@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>شروط الاستخدام — Sweetora Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════════════════════
+   SWEETORA QUIZ — TERMS OF USE
+   Candy theme matching the Flutter app exactly.
+   Palette mirrored from lib/core/theme/colors.dart (see privacy_policy.html
+   for the full token list).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-deep:        #FFF6F2;
+  --bg-panel:       #F6F1FB;
+  --bg-surface:     #FCF8FE;
+  --bg-card:        #FFFFFF;
+  --bg-card-inner:  #FFF2F7;
+
+  --pink:           #FF6B9D;
+  --pink-deep:      #E84C7E;
+  --pink-light:     #FF8FB6;
+  --grape:          #8B6FE0;
+  --grape-deep:     #6B4FC0;
+  --grape-light:    #A98EEA;
+  --gold:           #FFC857;
+  --gold-deep:      #F0A030;
+  --gold-light:     #FFD98A;
+  --green:          #5FCE85;
+  --green-deep:     #3FB065;
+  --red:            #FF6B7A;
+  --red-deep:       #E05060;
+  --orange:         #FFA472;
+  --teal:           #5CC8C0;
+
+  --text-primary:    #2D2438;
+  --text-secondary:  #7A6B8A;
+  --text-disabled:   #B8B0C8;
+
+  --border-dim:    rgba(45, 36, 56, 0.08);
+  --border-pink:   rgba(255, 107, 157, 0.25);
+
+  --radius-lg: 30px;
+  --radius-md: 24px;
+  --radius-sm: 18px;
+  --radius-xs: 14px;
+
+  --shadow-card: 0 2px 6px rgba(45,36,56,0.07), 0 8px 18px rgba(45,36,56,0.04);
+  --shadow-pink: 0 3px 8px rgba(255,107,157,0.16), 0 4px 10px rgba(232,76,126,0.12);
+  --shadow-float: 0 2px 4px rgba(45,36,56,0.06), 0 6px 12px rgba(45,36,56,0.05), 0 12px 24px rgba(255,107,157,0.06);
+
+  --font-ar: 'Baloo Bhaijaan 2', 'Cairo', sans-serif;
+  --font-en: 'Fredoka', 'Baloo Bhaijaan 2', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-ar);
+  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-panel) 50%, var(--bg-surface) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.85;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Decorative floating bubbles ──────────────────────────────────────── */
+.bubble {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(1px);
+  opacity: 0.5;
+  animation: floatBubble 14s ease-in-out infinite;
+}
+.bubble-1 { width: 180px; height: 180px; top: 8%;  left: -40px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,143,182,0.5), rgba(255,107,157,0.15)); }
+.bubble-2 { width: 120px; height: 120px; top: 38%; right: -30px;
+  background: radial-gradient(circle at 30% 30%, rgba(169,142,234,0.5), rgba(139,111,224,0.15));
+  animation-delay: -4s; }
+.bubble-3 { width: 90px;  height: 90px;  bottom: 16%; left: 5%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,217,138,0.55), rgba(255,200,87,0.15));
+  animation-delay: -8s; }
+.bubble-4 { width: 60px;  height: 60px;  top: 62%; left: 12%;
+  background: radial-gradient(circle at 30% 30%, rgba(142,230,168,0.5), rgba(95,206,133,0.15));
+  animation-delay: -2s; }
+
+@keyframes floatBubble {
+  0%, 100% { transform: translateY(0)    translateX(0); }
+  50%      { transform: translateY(-22px) translateX(8px); }
+}
+
+/* ═══ HEADER ══════════════════════════════════════════════════════════ */
+.header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 56px 24px 40px;
+}
+.header-inner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.logo-circle {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
+  box-shadow: 0 3px 8px rgba(240,160,48,0.25), inset 0 2px 6px rgba(255,255,255,0.45), inset 0 -3px 6px rgba(240,160,48,0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  margin-bottom: 4px;
+  position: relative;
+}
+.logo-circle::after {
+  content: '';
+  position: absolute;
+  top: 8px; left: 14px;
+  width: 22px; height: 14px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  filter: blur(1px);
+}
+.header h1 {
+  font-family: var(--font-en);
+  font-size: clamp(1.5rem, 4.2vw, 2.4rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.4px;
+  line-height: 1.15;
+}
+.header h1 .sub {
+  display: block;
+  font-size: 0.55em;
+  font-weight: 500;
+  color: var(--gold-deep);
+  letter-spacing: 1.5px;
+  margin-top: 4px;
+}
+.header-sub {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 16px;
+  background: var(--bg-card-inner);
+  border: 1.5px solid var(--border-pink);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pink-deep);
+}
+.header-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+.header-divider {
+  width: 160px; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--pink), var(--gold), transparent);
+  border-radius: 3px;
+  margin: 14px auto 0;
+}
+
+/* ═══ LANGUAGE BAR ═══════════════════════════════════════════════════ */
+.lang-bar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255, 246, 242, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border-pink);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(255,107,157,0.06);
+}
+.lang-btn {
+  font-family: var(--font-ar);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  letter-spacing: 0.3px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lang-btn:hover { transform: translateY(-1px); }
+.lang-btn.inactive:hover {
+  border-color: var(--border-pink);
+  color: var(--pink-deep);
+}
+.lang-btn.active {
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+  border-color: var(--pink);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(255,107,157,0.35);
+}
+
+/* ═══ MAIN ══════════════════════════════════════════════════════════ */
+.main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 36px 20px 80px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ── TOC ─────────────────────────────────────────────────────────────── */
+.toc-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+.toc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--grape), var(--gold));
+}
+.toc-title {
+  font-family: var(--font-en);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toc-title::after {
+  content: '';
+  flex: 1; height: 1.5px;
+  background: linear-gradient(90deg, var(--border-pink), transparent);
+  border-radius: 2px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border-dim);
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  background: var(--bg-surface);
+}
+.toc-item:hover {
+  border-color: var(--gold);
+  background: rgba(255,200,87,0.10);
+  color: var(--gold-deep);
+  transform: translateX(-3px);
+  box-shadow: 0 4px 12px rgba(240,160,48,0.12);
+}
+html[dir="ltr"] .toc-item:hover { transform: translateX(3px); }
+
+.toc-num {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  width: 24px; height: 24px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  box-shadow: 0 2px 6px rgba(240,160,48,0.3);
+}
+
+/* ── SECTION CARDS ───────────────────────────────────────────────────── */
+.section-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+.section-card:hover {
+  border-color: var(--accent-color, var(--pink));
+  box-shadow: 0 4px 14px rgba(45,36,56,0.07), 0 10px 24px var(--accent-glow, rgba(255,107,157,0.10));
+  transform: translateY(-2px);
+}
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: var(--accent-color, var(--pink));
+  opacity: 0.85;
+}
+
+.card-body { padding: 28px 30px; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px dashed var(--border-dim);
+}
+.section-icon {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  background: var(--accent-soft, rgba(255,107,157,0.12));
+  border: 1.5px solid var(--accent-color, var(--pink));
+  box-shadow: 0 2px 6px var(--accent-glow, rgba(255,107,157,0.18));
+}
+.section-meta { flex: 1; }
+.section-num {
+  font-family: var(--font-en);
+  font-size: 0.66rem;
+  letter-spacing: 1.6px;
+  color: var(--accent-color, var(--pink-deep));
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 2px;
+  opacity: 0.85;
+}
+.section-title {
+  font-family: var(--font-ar);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.accent-pink   { --accent-color: var(--pink);   --accent-glow: rgba(255,107,157,0.18); --accent-soft: rgba(255,107,157,0.12); }
+.accent-grape  { --accent-color: var(--grape);  --accent-glow: rgba(139,111,224,0.18); --accent-soft: rgba(139,111,224,0.12); }
+.accent-gold   { --accent-color: var(--gold-deep); --accent-glow: rgba(240,160,48,0.18); --accent-soft: rgba(255,200,87,0.18); }
+.accent-green  { --accent-color: var(--green-deep); --accent-glow: rgba(63,176,101,0.18); --accent-soft: rgba(95,206,133,0.14); }
+.accent-teal   { --accent-color: var(--teal);   --accent-glow: rgba(92,200,192,0.18); --accent-soft: rgba(92,200,192,0.14); }
+.accent-orange { --accent-color: var(--orange); --accent-glow: rgba(255,164,114,0.18); --accent-soft: rgba(255,164,114,0.14); }
+.accent-red    { --accent-color: var(--red-deep); --accent-glow: rgba(224,80,96,0.18); --accent-soft: rgba(255,107,122,0.14); }
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────────────────── */
+p {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  margin-bottom: 12px;
+  line-height: 1.9;
+}
+p strong { color: var(--text-primary); font-weight: 700; }
+
+h3 {
+  font-family: var(--font-ar);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-color, var(--pink-deep));
+  margin: 22px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h3::before {
+  content: '';
+  width: 6px; height: 18px;
+  background: var(--accent-color, var(--pink));
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ── DATA LISTS ──────────────────────────────────────────────────────── */
+.data-list { list-style: none; margin-bottom: 14px; }
+.data-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-dim);
+  border-radius: var(--radius-xs);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  transition: all 0.2s;
+}
+.data-list li::before {
+  content: '✦';
+  color: var(--accent-color, var(--pink));
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.data-list li:hover {
+  border-color: var(--accent-color, var(--pink));
+  background: var(--accent-soft, var(--bg-card-inner));
+  transform: translateX(-2px);
+}
+html[dir="ltr"] .data-list li:hover { transform: translateX(2px); }
+
+/* ── NUMBERED LISTS (for ordered rules) ──────────────────────────────── */
+.num-list { list-style: none; counter-reset: ruleCounter; margin-bottom: 14px; }
+.num-list li {
+  counter-increment: ruleCounter;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-dim);
+  border-radius: var(--radius-xs);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  transition: all 0.2s;
+}
+.num-list li::before {
+  content: counter(ruleCounter);
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #fff;
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+  box-shadow: 0 2px 6px rgba(255,107,157,0.3);
+  margin-top: 1px;
+}
+.num-list li:hover {
+  border-color: var(--accent-color, var(--pink));
+  background: var(--accent-soft, var(--bg-card-inner));
+  transform: translateX(-2px);
+}
+html[dir="ltr"] .num-list li:hover { transform: translateX(2px); }
+
+/* ── INFO BOXES ──────────────────────────────────────────────────────── */
+.info-box {
+  border-radius: var(--radius-xs);
+  padding: 14px 16px;
+  margin: 14px 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  border: 1.5px solid;
+  position: relative;
+  overflow: hidden;
+}
+.info-box::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  border-radius: 2px;
+}
+.info-box.pink   { background: rgba(255,107,157,0.06); border-color: rgba(255,107,157,0.30); color: var(--pink-deep); }
+.info-box.pink::before   { background: var(--pink); }
+.info-box.gold   { background: rgba(255,200,87,0.08); border-color: rgba(240,160,48,0.30); color: var(--gold-deep); }
+.info-box.gold::before   { background: var(--gold); }
+.info-box.green  { background: rgba(95,206,133,0.07); border-color: rgba(63,176,101,0.30); color: var(--green-deep); }
+.info-box.green::before  { background: var(--green); }
+.info-box.red    { background: rgba(255,107,122,0.06); border-color: rgba(224,80,96,0.30); color: var(--red-deep); }
+.info-box.red::before    { background: var(--red); }
+.info-box.grape  { background: rgba(139,111,224,0.06); border-color: rgba(139,111,224,0.30); color: var(--grape-deep); }
+.info-box.grape::before  { background: var(--grape); }
+.info-box strong { color: inherit; font-weight: 700; }
+
+/* ── AGE BAND CARDS ──────────────────────────────────────────────────── */
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.age-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-dim);
+  border-radius: var(--radius-sm);
+  padding: 16px 14px;
+  text-align: center;
+  transition: all 0.22s;
+}
+.age-card:hover {
+  border-color: var(--gold);
+  background: rgba(255,200,87,0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(240,160,48,0.14);
+}
+.age-card-emoji {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+.age-card-band {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+.age-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── CONTACT CARD ────────────────────────────────────────────────────── */
+.contact-card {
+  background: linear-gradient(135deg, var(--bg-card-inner) 0%, var(--bg-card) 50%, #F4EEFB 100%);
+  border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 28px 30px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+}
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--grape), var(--gold));
+  background-size: 200% 100%;
+  animation: shimmer 5s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 0% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  transition: all 0.25s;
+  font-family: var(--font-en);
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(255,107,157,0.32);
+  border: 1.5px solid rgba(255,255,255,0.5);
+}
+.email-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255,107,157,0.4);
+}
+
+/* ── LINKS ───────────────────────────────────────────────────────────── */
+a { color: var(--pink-deep); text-decoration: none; font-weight: 600; transition: color 0.2s; border-bottom: 1px dotted var(--pink); }
+a:hover { color: var(--grape-deep); border-bottom-color: var(--grape); }
+
+/* ── ACCEPTANCE BANNER ───────────────────────────────────────────────── */
+.accept-banner {
+  background: linear-gradient(135deg, var(--bg-card-inner) 0%, #F4EEFB 100%);
+  border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+.accept-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--gold), var(--pink));
+}
+.accept-banner-emoji { font-size: 1.6rem; margin-bottom: 6px; }
+.accept-banner-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+.accept-banner-text strong { color: var(--pink-deep); }
+
+/* ── FOOTER ──────────────────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 30px 24px;
+  color: var(--text-disabled);
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  font-family: var(--font-en);
+  font-weight: 500;
+}
+.footer .brand { color: var(--gold-deep); font-weight: 600; }
+
+/* ── ENTRY ANIMATION ─────────────────────────────────────────────────── */
+.section-card, .toc-card, .contact-card, .accept-banner {
+  animation: fadeUp 0.45s ease both;
+}
+.section-card:nth-child(2)  { animation-delay: 0.04s; }
+.section-card:nth-child(3)  { animation-delay: 0.08s; }
+.section-card:nth-child(4)  { animation-delay: 0.12s; }
+.section-card:nth-child(5)  { animation-delay: 0.16s; }
+.section-card:nth-child(6)  { animation-delay: 0.20s; }
+.section-card:nth-child(7)  { animation-delay: 0.24s; }
+.section-card:nth-child(8)  { animation-delay: 0.28s; }
+.section-card:nth-child(9)  { animation-delay: 0.32s; }
+.section-card:nth-child(10) { animation-delay: 0.36s; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .header { padding: 40px 18px 28px; }
+  .header h1 { font-size: 1.4rem; }
+  .main { padding: 28px 14px 60px; }
+  .card-body { padding: 22px 18px; }
+  .toc-card { padding: 22px 18px; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .age-grid { grid-template-columns: 1fr 1fr; }
+  .contact-card, .accept-banner { padding: 22px 18px; }
+  .section-title { font-size: 1.05rem; }
+  .section-icon { width: 38px; height: 38px; font-size: 1.1rem; }
+  .lang-btn { padding: 7px 18px; font-size: 0.84rem; }
+}
+
+html[dir="ltr"] body { font-family: var(--font-en); }
+html[dir="ltr"] .toc-title,
+html[dir="ltr"] .section-num { font-family: var(--font-en); }
+</style>
+</head>
+<body>
+
+<!-- Decorative candy bubbles -->
+<div class="bubble bubble-1"></div>
+<div class="bubble bubble-2"></div>
+<div class="bubble bubble-3"></div>
+<div class="bubble bubble-4"></div>
+
+<!-- ═══ HEADER ════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-circle">📜</div>
+    <h1>
+      <span id="main-title">شروط الاستخدام</span>
+      <span class="sub">SWEETORA QUIZ</span>
+    </h1>
+    <p class="header-sub" id="main-subtitle">القواعد التي تحكم استخدامك لتطبيق Sweetora Quiz</p>
+    <div class="header-badge" id="main-badge">آخر تحديث: يوليو 2026</div>
+    <div class="header-divider"></div>
+  </div>
+</div>
+
+<!-- ═══ LANGUAGE BAR ══════════════════════════════════════════════════ -->
+<div class="lang-bar">
+  <button class="lang-btn active" id="ar-btn" onclick="showArabic()">🇮🇶 العربية</button>
+  <button class="lang-btn inactive" id="en-btn" onclick="showEnglish()">🇬🇧 English</button>
+</div>
+
+<!-- ═══ MAIN ══════════════════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- ╔══════════════════════════════════╗ -->
+  <!-- ║  ARABIC CONTENT                  ║ -->
+  <!-- ╚══════════════════════════════════╝ -->
+  <div id="ar-content">
+
+    <!-- Acceptance banner -->
+    <div class="accept-banner">
+      <div class="accept-banner-emoji">🤝</div>
+      <div class="accept-banner-text">
+        باستخدامك لتطبيق <strong>Sweetora Quiz</strong>، فإنك توافق على هذه الشروط بالكامل.
+        إذا كنت لا توافق على أي بند منها، يُرجى عدم استخدام التطبيق.
+      </div>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc-card">
+      <div class="toc-title">📋 محتويات الشروط</div>
+      <div class="toc-grid">
+        <a href="#ar-1"  class="toc-item"><span class="toc-num">1</span> قبول الشروط</a>
+        <a href="#ar-2"  class="toc-item"><span class="toc-num">2</span> وصف الخدمة</a>
+        <a href="#ar-3"  class="toc-item"><span class="toc-num">3</span> الأهلية والسن</a>
+        <a href="#ar-4"  class="toc-item"><span class="toc-num">4</span> حساب المستخدم</a>
+        <a href="#ar-5"  class="toc-item"><span class="toc-num">5</span> الاستخدام المقبول</a>
+        <a href="#ar-6"  class="toc-item"><span class="toc-num">6</span> الاستخدام المحظور</a>
+        <a href="#ar-7"  class="toc-item"><span class="toc-num">7</span> المحتوى والملكية الفكرية</a>
+        <a href="#ar-8"  class="toc-item"><span class="toc-num">8</span> الإعلانات والمشتريات</a>
+        <a href="#ar-9"  class="toc-item"><span class="toc-num">9</span> العملات والمكافآت الافتراضية</a>
+        <a href="#ar-10" class="toc-item"><span class="toc-num">10</span> إخلاء المسؤولية</a>
+        <a href="#ar-11" class="toc-item"><span class="toc-num">11</span> حدود المسؤولية</a>
+        <a href="#ar-12" class="toc-item"><span class="toc-num">12</span> التعديل والإيقاف</a>
+        <a href="#ar-13" class="toc-item"><span class="toc-num">13</span> القانون الحاكم</a>
+        <a href="#ar-14" class="toc-item"><span class="toc-num">14</span> تواصل معنا</a>
+      </div>
+    </div>
+
+    <!-- ── Section 1 ── -->
+    <div id="ar-1">
+    <div class="section-card accent-pink">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">✅</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 01 // ACCEPTANCE</div>
+            <div class="section-title">قبول الشروط</div>
+          </div>
+        </div>
+        <p>تشكّل هذه الشروط اتفاقية قانونية ملزمة بينك (بصفتك مستخدماً) وبين مطوّري تطبيق <strong>Sweetora Quiz</strong> ("نحن"، "التطبيق"). بتنزيلك للتطبيق أو إنشائك لحساب أو استخدامك لأي من ميزاته، فإنك تقرّ بأنك قرأت هذه الشروط ووافقت عليها بالكامل دون أي تحفّظ.</p>
+        <p>إذا كنت لا توافق على أي بند من هذه الشروط، يجب عليك التوقف فوراً عن استخدام التطبيق وحذفه من جهازك. قد نُحدّث هذه الشروط من وقت لآخر، واستمرارك في استخدام التطبيق بعد أي تحديث يُعدّ قبولاً للنسخة المعدّلة.</p>
+        <div class="info-box pink">
+          <span>يُعدّ استمرارك في استخدام التطبيق بعد نشر أي تعديلات على هذه الشروط موافقةً صريحة منك على النسخة الجديدة كاملةً.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 2 ── -->
+    <div id="ar-2">
+    <div class="section-card accent-teal">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🎮</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 02 // SERVICE</div>
+            <div class="section-title">وصف الخدمة</div>
+          </div>
+        </div>
+        <p>تطبيق <strong>Sweetora Quiz</strong> هو تطبيق ألعاب تعليمي ثقافي على نظام Android، يقدّم للمستخدمين تحديات قائمة على الأسئلة في مجالات متنوعة. يتيح التطبيق للمستخدمين اختيار الفئة العمرية المناسبة، وتتبع تقدّمهم في اللعبة عبر المستويات والنقاط والعملات الافتراضية وإنجازات قابلة للفتح.</p>
+        <p>تشمل الخدمة ما يلي:</p>
+        <ul class="data-list">
+          <li>وضع التحدي اليومي مع تتبع التتابع (Streak)</li>
+          <li>عجلة الحظ للحصول على مكافآت إضافية</li>
+          <li>لوحة الصدارة لمقارنة النتائج مع لاعبين آخرين</li>
+          <li>نظام العملات والمنافع الافتراضية داخل اللعبة</li>
+          <li>مزامنة التقدّم عبر الأجهزة عند تسجيل الدخول</li>
+        </ul>
+        <div class="info-box gold">
+          <span>نحتفظ بالحق في إضافة ميزات جديدة أو تعديل الميزات الحالية أو إزالتها في أي وقت دون إشعار مسبق.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 3 ── -->
+    <div id="ar-3">
+    <div class="section-card accent-gold">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🧒</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 03 // ELIGIBILITY</div>
+            <div class="section-title">الأهلية والسن</div>
+          </div>
+        </div>
+        <p>التطبيق مصمّم للفئات العمرية التالية، ويجب على المستخدم اختيار الفئة الصحيحة عند الإعداد الأول:</p>
+        <div class="age-grid">
+          <div class="age-card">
+            <div class="age-card-emoji">👦</div>
+            <div class="age-card-band">10 – 13</div>
+            <div class="age-card-desc">أطفال — محتوى مُعدَّل خصيصاً لهذه الفئة</div>
+          </div>
+          <div class="age-card">
+            <div class="age-card-emoji">🧑</div>
+            <div class="age-card-band">14 – 17</div>
+            <div class="age-card-desc">مراهقون — أسئلة متوسطة الصعوبة</div>
+          </div>
+          <div class="age-card">
+            <div class="age-card-emoji">👨</div>
+            <div class="age-card-band">18 – 24</div>
+            <div class="age-card-desc">بالغون — أسئلة متقدمة</div>
+          </div>
+          <div class="age-card">
+            <div class="age-card-emoji">🧔</div>
+            <div class="age-card-band">25+</div>
+            <div class="age-card-desc">بالغون كبار — أسئلة شاملة</div>
+          </div>
+        </div>
+        <p style="margin-top:14px;">إذا كان المستخدم دون سن 13 عاماً، يجب أن يتم إنشاء الحساب وإدارته بمساعدة ولي الأمر. باستخدامك للتطبيق نيابةً عن طفل دون 13 عاماً، فإنك تقرّ بأنك ولي أمره وأنك وافقت على هذه الشروط نيابةً عنه.</p>
+        <div class="info-box gold">
+          <span>نحتفظ بالحق في تعديل الفئات العمرية أو المحتوى المُقدَّم لكل فئة في أي وقت.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 4 ── -->
+    <div id="ar-4">
+    <div class="section-card accent-grape">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">👤</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 04 // ACCOUNT</div>
+            <div class="section-title">حساب المستخدم</div>
+          </div>
+        </div>
+        <p>يتطلب تسجيل الدخول استخدام حساب Google عبر خدمة Google Sign-In. عند إنشاء حساب، تتحمّل المسؤولية الكاملة عن:</p>
+        <ul class="data-list">
+          <li>سرية بيانات حسابك في Google ومنع وصول أي طرف ثالث إليها</li>
+          <li>جميع الأنشطة التي تتمّ باستخدام حسابك</li>
+          <li>إخطارنا فوراً في حال أي استخدام غير مصرّح به للحساب</li>
+          <li>دقّة المعلومات المُدخَلة (الفئة العمرية، الجنس، الصورة الرمزية)</li>
+        </ul>
+        <p>لا يمكنك إنشاء حساب لصالح شخص آخر دون إذنه، ولا يمكنك مشاركة بيانات حسابك مع أي مستخدم آخر. نحتفظ بالحق في تعطيل أو حذف أي حساب يخالف هذه الشروط.</p>
+        <div class="info-box grape">
+          <span>يمكنك حذف حسابك في أي وقت من خلال صفحة الإعدادات ← "حذف الحساب". سيتم حذف جميع بياناتك نهائياً خلال مدة معقولة.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 5 ── -->
+    <div id="ar-5">
+    <div class="section-card accent-green">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">✨</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 05 // ACCEPTABLE USE</div>
+            <div class="section-title">الاستخدام المقبول</div>
+          </div>
+        </div>
+        <p>تلتزم عند استخدامك للتطبيق بالقواعد التالية:</p>
+        <ol class="num-list">
+          <li>استخدام التطبيق لأغراضه الترفيهية والتعليمية المخصّصة له فقط.</li>
+          <li>تقديم معلومات صحيحة ودقيقة عند إنشاء الحساب.</li>
+          <li>احترام حقوق الملكية الفكرية لجميع المحتوى داخل التطبيق.</li>
+          <li>الالتزام بجميع القوانين والأنظمة المعمول بها في بلدك.</li>
+          <li>التقيّد بآداب الاستخدام وعدم إساءة استخدام ميزات التطبيق.</li>
+          <li>إبلاغنا عن أي ثغرات أمنية أو أخطاء تقنية تكتشفها.</li>
+        </ol>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 6 ── -->
+    <div id="ar-6">
+    <div class="section-card accent-red">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">⛔</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 06 // PROHIBITED</div>
+            <div class="section-title">الاستخدام المحظور</div>
+          </div>
+        </div>
+        <p>يُحظر عليك صراحةً القيام بأي مما يلي:</p>
+        <ul class="data-list">
+          <li>محاولة الوصول غير المصرّح به إلى أنظمة التطبيق أو قواعد بياناته أو خوادمه</li>
+          <li>استخدام برمجيات آلية أو بوتات أو سكربتات للعب أو جمع المكافآت</li>
+          <li>التلاعب بنتائج اللعبة أو ترتيب لوحة الصدارة أو نظام XP</li>
+          <li>الهندسة العكسية أو فك تشفير محتوى التطبيق أو بياناته</li>
+          <li>إعادة توزيع أو بيع أو تأجير أي جزء من التطبيق دون إذن كتابي</li>
+          <li>نشر محتوى مسيء أو غير قانوني عبر أي ميزة في التطبيق</li>
+          <li>إنشاء حسابات متعددة لاستغلال العروض أو المكافآت</li>
+          <li>استخدام التطبيق بطريقة قد تضرّ بالبنية التحتية للخدمة أو تُعطّلها</li>
+        </ul>
+        <div class="info-box red">
+          <span>أي مخالفة لهذه القواعد تُعطينا الحق في تعطيل حسابك فوراً وحرمانك من الوصول إلى التطبيق، مع احتفاظنا بجميع الحقوق القانونية الأخرى.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 7 ── -->
+    <div id="ar-7">
+    <div class="section-card accent-grape">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">©️</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 07 // IP</div>
+            <div class="section-title">المحتوى والملكية الفكرية</div>
+          </div>
+        </div>
+        <p>جميع المحتوى الموجود في التطبيق — بما في ذلك الأسئلة، التصاميم، الرسومات، الأيقونات، الأصوات، الشعارات، والأكواد البرمجية — مملوك لمطوّري التطبيق أو مرخّص لهم، ومحميّ بقوانين الملكية الفكرية الدولية.</p>
+        <h3>7.1 — ترخيص محدود</h3>
+        <p>نمنحك ترخيصاً شخصياً، غير حصري، وغير قابل للتحويل، لاستخدام التطبيق لأغراضك الشخصية والترفيهية فقط. لا يمكنك:</p>
+        <ul class="data-list">
+          <li>نسخ أو تعديل أو توزيع أي جزء من محتوى التطبيق</li>
+          <li>استخدام شعار التطبيق أو اسمه لأغراض تجارية</li>
+          <li>استخراج أسئلة اللعبة وإعادة استخدامها في تطبيقات أو مواقع أخرى</li>
+        </ul>
+        <h3>7.2 — مساهمات المستخدم</h3>
+        <p>لا يتيح التطبيق حالياً رفع محتوى من المستخدمين. أي ملاحظات أو اقتراحات ترسلها لنا عبر البريد الإلكتروني تُصبح ملكاً لنا، ويُسمح لنا استخدامها دون أي التزام أو تعويض.</p>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 8 ── -->
+    <div id="ar-8">
+    <div class="section-card accent-orange">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">📢</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 08 // ADS</div>
+            <div class="section-title">الإعلانات والمشتريات</div>
+          </div>
+        </div>
+        <p>يعتمد التطبيق على الإعلانات لتقديم خدماته مجاناً. تتم إدارة الإعلانات عبر شبكات Unity Ads وGoogle AdMob، وقد تظهر إعلانات بمختلف الأنواع (بانر، فيديو، مكافآت).</p>
+        <h3>8.1 — الإعلانات</h3>
+        <ul class="data-list">
+          <li>قد تظهر إعلانات من треть أثناء الانتقال بين الشاشات أو بعد إكمال التحديات</li>
+          <li>الإعلانات المُكافَأة اختيارية — تشاهدها لتحصل على عملات أو مكافآت إضافية</li>
+          <li>للأطفال دون 13: لا تُعرض سوى إعلانات غير مخصّصة تحترم الخصوصية</li>
+          <li>لا نتحكّم في محتوى الإعلانات المعروضة من شبكات الطرف الثالث</li>
+        </ul>
+        <h3>8.2 — المشتريات داخل التطبيق</h3>
+        <p>التطبيق مجاني بالكامل. أي مشتريات داخل التطبيق (إن وُجدت مستقبلاً) تتم عبر متجر Google Play، وتخضع لشروط Google Play وأي شروط إضافية تُعرض وقت الشراء. جميع المشتريات نهائية وغير قابلة للاسترداد إلا وفقاً لسياسة استرداد Google Play.</p>
+        <div class="info-box gold">
+          <span>نوصي أولياء الأمور بمراجعة إعدادات Google Play لتفعيل قيود المشتريات أو طلب المصادقة قبل كل عملية شراء.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 9 ── -->
+    <div id="ar-9">
+    <div class="section-card accent-gold">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🪙</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 09 // VIRTUAL CURRENCY</div>
+            <div class="section-title">العملات والمكافآت الافتراضية</div>
+          </div>
+        </div>
+        <p>يحتوي التطبيق على نظام عملات افتراضية (Coins) ونقاط خبرة (XP) تُمنح للمستخدم كمكافآت على الإنجازات ومشاهدة الإعلانات المُكافَأة.</p>
+        <ul class="data-list">
+          <li>ليس للعملات الافتراضية أي قيمة نقدية ولا يمكن استبدالها بالمال أو الخدمات</li>
+          <li>لا تُعدّ العملات ملكاً شخصياً للمستخدم — إنها رصيد داخل اللعبة فقط</li>
+          <li>نحتفظ بالحق في تعديل أرصدة العملات أو XP في حال اكتشاف أخطاء أو تلاعب</li>
+          <li>في حال حذف الحساب، تُفقد جميع الأرصدة الافتراضية نهائياً دون تعويض</li>
+          <li>لا يمكن تحويل العملات بين الحسابات أو الأجهزة</li>
+        </ul>
+        <div class="info-box gold">
+          <span>قد نُجري تعديلات على نظام المكافآت وقيم العملات في أي وقت لتحسين تجربة اللعب.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 10 ── -->
+    <div id="ar-10">
+    <div class="section-card accent-teal">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">⚠️</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 10 // DISCLAIMER</div>
+            <div class="section-title">إخلاء المسؤولية</div>
+          </div>
+        </div>
+        <p>يُقدَّم التطبيق "كما هو" دون أي ضمانات صريحة أو ضمنية. نحن لا نضمن أن:</p>
+        <ul class="data-list">
+          <li>التطبيق سيعمل دون انقطاع أو أخطاء أو ثغرات أمنية</li>
+          <li>المعلومات والأسئلة داخل التطبيق دقيقة أو محدّثة أو كاملة</li>
+          <li>نتائج اللعبة ستكون عادلة في كل الحالات (قد تؤثر مشاكل الشبكة على الأداء)</li>
+          <li>المزامنة بين الأجهزة ستتم بنسبة 100% دون أي فقدان للبيانات</li>
+        </ul>
+        <p>نحن نبذل قصارى جهدنا لتقديم خدمة موثوقة، ولكن لا يمكننا ضمان توفر التطبيق في كل الأوقات. قد نتوقّف عن تقديم الخدمة مؤقتاً لأغراض الصيانة أو التحديث دون إشعار مسبق.</p>
+        <div class="info-box gold">
+          <span>المحتوى التعليمي في التطبيق لأغراض ترفيهية بشكل أساسي، ولا يُعدّ مرجعاً أكاديمياً موثوقاً.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 11 ── -->
+    <div id="ar-11">
+    <div class="section-card accent-red">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🛡️</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 11 // LIABILITY</div>
+            <div class="section-title">حدود المسؤولية</div>
+          </div>
+        </div>
+        <p>بأقصى حد يسمح به القانون المعمول به، لا يكون مطوّرو التطبيق أو أصحابه أو موظفوه مسؤولين عن:</p>
+        <ul class="data-list">
+          <li>أي أضرار مباشرة أو غير مباشرة أو عرضية أو تبعية ناتجة عن استخدام التطبيق</li>
+          <li>فقدان البيانات أو تقدّم اللعبة أو الأرصدة الافتراضية بسبب أعطال أو أخطاء</li>
+          <li>أي محتوى إعلاني معروض من شبكات الطرف الثالث</li>
+          <li>أي ضرر يلحق بجهازك أو بياناتك بسبب استخدام التطبيق</li>
+          <li>انقطاع الخدمة لأي سبب كان، بما في ذلك الصيانة أو الأعطال</li>
+        </ul>
+        <div class="info-box red">
+          <span>بعض الدول لا تسمح باستبعاد بعض الضمانات أو المسؤوليات، لذا قد لا تنطبق بعض البنود أعلاه عليك. في هذه الحالة، تُطبَّق المسؤولية بالحد الأدنى الذي يسمح به القانون المحلي.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 12 ── -->
+    <div id="ar-12">
+    <div class="section-card accent-green">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🔄</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 12 // MODIFICATIONS</div>
+            <div class="section-title">التعديل والإيقاف</div>
+          </div>
+        </div>
+        <p>نحتفظ بالحق في:</p>
+        <ul class="data-list">
+          <li>تعديل هذه الشروط في أي وقت، مع نشر النسخة المحدّثة داخل التطبيق أو على موقعنا</li>
+          <li>إضافة ميزات جديدة أو تعديل أو إزالة الميزات الحالية دون إشعار مسبق</li>
+          <li>تعطيل حسابات المستخدمين المخالفين لهذه الشروط</li>
+          <li>إيقاف التطبيق بالكامل في أي وقت، مع منح المستخدمين فترة معقولة لإنهاء استخدامهم</li>
+          <li>تغيير شركاء الخدمة (Supabase، Firebase، AdMob) دون إشعار</li>
+        </ul>
+        <div class="info-box green">
+          <span>في حال إجراء تغييرات جوهرية على الشروط، سنُشعرك عبر إشعار داخل التطبيق أو بريدك الإلكتروني المسجّل (إن وُجد).</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 13 ── -->
+    <div id="ar-13">
+    <div class="section-card accent-grape">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">⚖️</div>
+          <div class="section-meta">
+            <div class="section-num">القسم 13 // LAW</div>
+            <div class="section-title">القانون الحاكم</div>
+          </div>
+        </div>
+        <p>تخضع هذه الشروط وتُفسَّر وفقاً لقوانين البلد الذي يقدّم منه مطوّرو التطبيق خدماتهم. أي نزاع ينشأ عن استخدام التطبيق أو تفسير هذه الشروط يُحَلّ عبر:</p>
+        <ol class="num-list">
+          <li>التواصل المباشر معنا أولاً عبر البريد الإلكتروني لمحاولة الوصول إلى حلّ ودي</li>
+          <li>في حال تعذّر الحلّ الودّي خلال 30 يوماً، يُحَلّ النزاع عبر المحاكم المختصّة في بلد تقديم الخدمة</li>
+        </ol>
+        <p>إذا اعتُبر أي بند من هذه الشروط غير قانوني أو غير قابل للإنفاذ من قبل محكمة مختصّة، يُستبعد ذلك البند فقط، وتظل باقي البنود سارية المفعول كاملةً.</p>
+        <div class="info-box grape">
+          <span>عدم ممارستنا لأي حق من حقوقنا بموجب هذه الشروط في أي وقت لا يُعدّ تنازلاً عن ذلك الحق.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ── Section 14 ── -->
+    <div id="ar-14">
+    <div class="contact-card">
+      <div class="section-header" style="margin-bottom:14px;">
+        <div class="section-icon" style="background:rgba(255,107,157,0.14); border-color:var(--pink);">✉️</div>
+        <div class="section-meta">
+          <div class="section-num" style="color:var(--pink-deep);">القسم 14 // CONTACT</div>
+          <div class="section-title">تواصل معنا</div>
+        </div>
+      </div>
+      <p>إذا كان لديك أي استفسار حول هذه الشروط أو رغبت في الإبلاغ عن مخالفة، نرحّب بتواصلك معنا:</p>
+      <a href="mailto:support@sweetoraquiz.app" class="email-link">support@sweetoraquiz.app</a>
+      <p style="margin-top:14px; font-size:0.82rem; color:var(--text-disabled);">للاطلاع على سياسة الخصوصية الكاملة، يُرجى زيارة <a href="privacy_policy.html">صفحة سياسة الخصوصية</a>.</p>
+    </div>
+    </div>
+
+  </div><!-- end #ar-content -->
+
+  <!-- ╔══════════════════════════════════╗ -->
+  <!-- ║  ENGLISH CONTENT                 ║ -->
+  <!-- ╚══════════════════════════════════╝ -->
+  <div id="en-content" style="display:none;" dir="ltr">
+
+    <!-- Acceptance banner -->
+    <div class="accept-banner">
+      <div class="accept-banner-emoji">🤝</div>
+      <div class="accept-banner-text">
+        By using <strong>Sweetora Quiz</strong>, you agree to these terms in full.
+        If you do not agree with any clause, please do not use the application.
+      </div>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc-card">
+      <div class="toc-title">📋 Table of Contents</div>
+      <div class="toc-grid">
+        <a href="#en-1"  class="toc-item"><span class="toc-num">1</span> Acceptance of Terms</a>
+        <a href="#en-2"  class="toc-item"><span class="toc-num">2</span> Service Description</a>
+        <a href="#en-3"  class="toc-item"><span class="toc-num">3</span> Eligibility & Age</a>
+        <a href="#en-4"  class="toc-item"><span class="toc-num">4</span> User Account</a>
+        <a href="#en-5"  class="toc-item"><span class="toc-num">5</span> Acceptable Use</a>
+        <a href="#en-6"  class="toc-item"><span class="toc-num">6</span> Prohibited Use</a>
+        <a href="#en-7"  class="toc-item"><span class="toc-num">7</span> Content & IP</a>
+        <a href="#en-8"  class="toc-item"><span class="toc-num">8</span> Ads & Purchases</a>
+        <a href="#en-9"  class="toc-item"><span class="toc-num">9</span> Virtual Currency</a>
+        <a href="#en-10" class="toc-item"><span class="toc-num">10</span> Disclaimer</a>
+        <a href="#en-11" class="toc-item"><span class="toc-num">11</span> Limitation of Liability</a>
+        <a href="#en-12" class="toc-item"><span class="toc-num">12</span> Modifications & Termination</a>
+        <a href="#en-13" class="toc-item"><span class="toc-num">13</span> Governing Law</a>
+        <a href="#en-14" class="toc-item"><span class="toc-num">14</span> Contact Us</a>
+      </div>
+    </div>
+
+    <!-- Section 1 -->
+    <div id="en-1">
+    <div class="section-card accent-pink">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">✅</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 01 // ACCEPTANCE</div>
+            <div class="section-title">Acceptance of Terms</div>
+          </div>
+        </div>
+        <p>These terms constitute a legally binding agreement between you (as a user) and the developers of <strong>Sweetora Quiz</strong> ("we", "the app"). By downloading the app, creating an account, or using any of its features, you acknowledge that you have read and agree to these terms in full without reservation.</p>
+        <p>If you do not agree with any clause of these terms, you must immediately stop using the app and uninstall it from your device. We may update these terms from time to time, and your continued use of the app after any update constitutes acceptance of the modified version.</p>
+        <div class="info-box pink">
+          <span>Your continued use of the app after we publish any changes to these terms constitutes your explicit acceptance of the new version in full.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div id="en-2">
+    <div class="section-card accent-teal">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🎮</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 02 // SERVICE</div>
+            <div class="section-title">Service Description</div>
+          </div>
+        </div>
+        <p><strong>Sweetora Quiz</strong> is an educational cultural gaming app for Android that offers users question-based challenges across a variety of topics. The app allows users to select the appropriate age group and track their progress through levels, points, virtual currency, and unlockable achievements.</p>
+        <p>The service includes:</p>
+        <ul class="data-list">
+          <li>Daily challenge mode with streak tracking</li>
+          <li>Lucky spin wheel for bonus rewards</li>
+          <li>Leaderboard to compare results with other players</li>
+          <li>In-game virtual currency and benefits system</li>
+          <li>Cross-device progress sync when signed in</li>
+        </ul>
+        <div class="info-box gold">
+          <span>We reserve the right to add new features, modify existing ones, or remove them at any time without prior notice.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div id="en-3">
+    <div class="section-card accent-gold">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🧒</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 03 // ELIGIBILITY</div>
+            <div class="section-title">Eligibility & Age</div>
+          </div>
+        </div>
+        <p>The app is designed for the following age groups, and users must select the correct group during initial setup:</p>
+        <div class="age-grid">
+          <div class="age-card">
+            <div class="age-card-emoji">👦</div>
+            <div class="age-card-band">10 – 13</div>
+            <div class="age-card-desc">Kids — content tailored for this group</div>
+          </div>
+          <div class="age-card">
+            <div class="age-card-emoji">🧑</div>
+            <div class="age-card-band">14 – 17</div>
+            <div class="age-card-desc">Teens — medium-difficulty questions</div>
+          </div>
+          <div class="age-card">
+            <div class="age-card-emoji">👨</div>
+            <div class="age-card-band">18 – 24</div>
+            <div class="age-card-desc">Adults — advanced questions</div>
+          </div>
+          <div class="age-card">
+            <div class="age-card-emoji">🧔</div>
+            <div class="age-card-band">25+</div>
+            <div class="age-card-desc">Adults — comprehensive questions</div>
+          </div>
+        </div>
+        <p style="margin-top:14px;">If the user is under 13 years old, the account must be created and managed with the assistance of a parent or guardian. By using the app on behalf of a child under 13, you confirm that you are their parent or guardian and that you agree to these terms on their behalf.</p>
+        <div class="info-box gold">
+          <span>We reserve the right to adjust the age bands or content provided to each band at any time.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 4 -->
+    <div id="en-4">
+    <div class="section-card accent-grape">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">👤</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 04 // ACCOUNT</div>
+            <div class="section-title">User Account</div>
+          </div>
+        </div>
+        <p>Sign-in requires a Google account via the Google Sign-In service. When creating an account, you are fully responsible for:</p>
+        <ul class="data-list">
+          <li>Keeping your Google account credentials confidential and preventing any third party from accessing them</li>
+          <li>All activities that take place using your account</li>
+          <li>Notifying us immediately of any unauthorized use of your account</li>
+          <li>The accuracy of the information you enter (age group, gender, avatar)</li>
+        </ul>
+        <p>You may not create an account on behalf of another person without their permission, nor may you share your account credentials with any other user. We reserve the right to disable or delete any account that violates these terms.</p>
+        <div class="info-box grape">
+          <span>You can delete your account at any time via Settings → "Delete Account". All your data will be permanently removed within a reasonable timeframe.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 5 -->
+    <div id="en-5">
+    <div class="section-card accent-green">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">✨</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 05 // ACCEPTABLE USE</div>
+            <div class="section-title">Acceptable Use</div>
+          </div>
+        </div>
+        <p>When using the app, you agree to abide by the following rules:</p>
+        <ol class="num-list">
+          <li>Use the app only for its intended entertainment and educational purposes.</li>
+          <li>Provide truthful and accurate information when creating your account.</li>
+          <li>Respect the intellectual property rights of all content within the app.</li>
+          <li>Comply with all applicable laws and regulations in your country.</li>
+          <li>Behave respectfully and not abuse any of the app's features.</li>
+          <li>Report any security vulnerabilities or technical bugs you discover.</li>
+        </ol>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 6 -->
+    <div id="en-6">
+    <div class="section-card accent-red">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">⛔</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 06 // PROHIBITED</div>
+            <div class="section-title">Prohibited Use</div>
+          </div>
+        </div>
+        <p>You are expressly prohibited from doing any of the following:</p>
+        <ul class="data-list">
+          <li>Attempting unauthorized access to the app's systems, databases, or servers</li>
+          <li>Using automated software, bots, or scripts to play or collect rewards</li>
+          <li>Manipulating game results, leaderboard rankings, or the XP system</li>
+          <li>Reverse-engineering or decrypting the app's content or data</li>
+          <li>Redistributing, selling, or renting any part of the app without written permission</li>
+          <li>Posting offensive or illegal content via any feature of the app</li>
+          <li>Creating multiple accounts to exploit offers or rewards</li>
+          <li>Using the app in any way that may damage or disrupt the service infrastructure</li>
+        </ul>
+        <div class="info-box red">
+          <span>Any violation of these rules gives us the right to immediately suspend your account and deny you access to the app, while retaining all other legal rights.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 7 -->
+    <div id="en-7">
+    <div class="section-card accent-grape">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">©️</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 07 // IP</div>
+            <div class="section-title">Content & Intellectual Property</div>
+          </div>
+        </div>
+        <p>All content in the app — including questions, designs, graphics, icons, sounds, logos, and code — is owned by or licensed to the app developers and protected by international intellectual property laws.</p>
+        <h3>7.1 — Limited License</h3>
+        <p>We grant you a personal, non-exclusive, non-transferable license to use the app for your personal and entertainment purposes only. You may not:</p>
+        <ul class="data-list">
+          <li>Copy, modify, or distribute any part of the app's content</li>
+          <li>Use the app's logo or name for commercial purposes</li>
+          <li>Extract game questions and reuse them in other apps or websites</li>
+        </ul>
+        <h3>7.2 — User Contributions</h3>
+        <p>The app does not currently allow users to upload content. Any feedback or suggestions you send us via email become our property, and we may use them without any obligation or compensation.</p>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 8 -->
+    <div id="en-8">
+    <div class="section-card accent-orange">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">📢</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 08 // ADS</div>
+            <div class="section-title">Ads & Purchases</div>
+          </div>
+        </div>
+        <p>The app relies on advertising to provide its services for free. Ads are managed via Unity Ads and Google AdMob networks, and various ad types may appear (banner, video, rewarded).</p>
+        <h3>8.1 — Advertisements</h3>
+        <ul class="data-list">
+          <li>Third-party ads may appear during screen transitions or after completing challenges</li>
+          <li>Rewarded ads are optional — watch them to earn extra coins or rewards</li>
+          <li>For children under 13: only non-personalized, privacy-respecting ads are shown</li>
+          <li>We do not control the content of ads served by third-party networks</li>
+        </ul>
+        <h3>8.2 — In-App Purchases</h3>
+        <p>The app is entirely free. Any in-app purchases (if added in the future) are processed through Google Play and are subject to Google Play's terms and any additional terms displayed at the time of purchase. All purchases are final and non-refundable except as per Google Play's refund policy.</p>
+        <div class="info-box gold">
+          <span>We recommend that parents review Google Play settings to enable purchase restrictions or require authentication before each purchase.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 9 -->
+    <div id="en-9">
+    <div class="section-card accent-gold">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🪙</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 09 // VIRTUAL CURRENCY</div>
+            <div class="section-title">Virtual Currency & Rewards</div>
+          </div>
+        </div>
+        <p>The app includes a system of virtual currency (Coins) and experience points (XP) awarded to users as rewards for achievements and watching rewarded ads.</p>
+        <ul class="data-list">
+          <li>Virtual currency has no cash value and cannot be exchanged for money or services</li>
+          <li>Coins are not your personal property — they are an in-game balance only</li>
+          <li>We reserve the right to adjust Coin or XP balances if errors or manipulation are discovered</li>
+          <li>If your account is deleted, all virtual balances are permanently lost without compensation</li>
+          <li>Coins cannot be transferred between accounts or devices</li>
+        </ul>
+        <div class="info-box gold">
+          <span>We may adjust the rewards system and currency values at any time to improve the gameplay experience.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 10 -->
+    <div id="en-10">
+    <div class="section-card accent-teal">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">⚠️</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 10 // DISCLAIMER</div>
+            <div class="section-title">Disclaimer</div>
+          </div>
+        </div>
+        <p>The app is provided "as is" without any express or implied warranties. We do not guarantee that:</p>
+        <ul class="data-list">
+          <li>The app will operate without interruptions, errors, or security vulnerabilities</li>
+          <li>The information and questions within the app are accurate, up-to-date, or complete</li>
+          <li>Game results will be fair in all cases (network issues may affect performance)</li>
+          <li>Cross-device sync will be 100% reliable without any data loss</li>
+        </ul>
+        <p>We do our best to provide a reliable service, but we cannot guarantee the app will be available at all times. We may temporarily suspend the service for maintenance or updates without prior notice.</p>
+        <div class="info-box gold">
+          <span>The educational content in the app is primarily for entertainment purposes and should not be considered an authoritative academic reference.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 11 -->
+    <div id="en-11">
+    <div class="section-card accent-red">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🛡️</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 11 // LIABILITY</div>
+            <div class="section-title">Limitation of Liability</div>
+          </div>
+        </div>
+        <p>To the maximum extent permitted by applicable law, the app developers, owners, or employees shall not be liable for:</p>
+        <ul class="data-list">
+          <li>Any direct, indirect, incidental, or consequential damages arising from the use of the app</li>
+          <li>Loss of data, game progress, or virtual balances due to malfunctions or errors</li>
+          <li>Any advertising content displayed by third-party networks</li>
+          <li>Any damage to your device or data caused by using the app</li>
+          <li>Service interruptions for any reason, including maintenance or outages</li>
+        </ul>
+        <div class="info-box red">
+          <span>Some countries do not allow the exclusion of certain warranties or liabilities, so some of the clauses above may not apply to you. In that case, liability is limited to the minimum extent permitted by local law.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 12 -->
+    <div id="en-12">
+    <div class="section-card accent-green">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">🔄</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 12 // MODIFICATIONS</div>
+            <div class="section-title">Modifications & Termination</div>
+          </div>
+        </div>
+        <p>We reserve the right to:</p>
+        <ul class="data-list">
+          <li>Modify these terms at any time, publishing the updated version within the app or on our website</li>
+          <li>Add new features, or modify or remove existing ones without prior notice</li>
+          <li>Suspend accounts of users who violate these terms</li>
+          <li>Discontinue the app entirely at any time, granting users a reasonable period to finish their usage</li>
+          <li>Change service partners (Supabase, Firebase, AdMob) without notice</li>
+        </ul>
+        <div class="info-box green">
+          <span>If we make material changes to the terms, we will notify you via an in-app notification or your registered email (if any).</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 13 -->
+    <div id="en-13">
+    <div class="section-card accent-grape">
+      <div class="card-body">
+        <div class="section-header">
+          <div class="section-icon">⚖️</div>
+          <div class="section-meta">
+            <div class="section-num">SECTION 13 // LAW</div>
+            <div class="section-title">Governing Law</div>
+          </div>
+        </div>
+        <p>These terms are governed by and interpreted in accordance with the laws of the country from which the app developers provide their services. Any dispute arising from the use of the app or the interpretation of these terms shall be resolved through:</p>
+        <ol class="num-list">
+          <li>Direct contact with us first via email to attempt an amicable solution</li>
+          <li>If an amicable solution is not reached within 30 days, the dispute shall be resolved by the competent courts in the country of service provision</li>
+        </ol>
+        <p>If any clause of these terms is deemed illegal or unenforceable by a competent court, only that clause shall be excluded, and the remaining clauses shall remain in full effect.</p>
+        <div class="info-box grape">
+          <span>Our failure to exercise any of our rights under these terms at any time does not constitute a waiver of that right.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Section 14 -->
+    <div id="en-14">
+    <div class="contact-card">
+      <div class="section-header" style="margin-bottom:14px;">
+        <div class="section-icon" style="background:rgba(255,107,157,0.14); border-color:var(--pink);">✉️</div>
+        <div class="section-meta">
+          <div class="section-num" style="color:var(--pink-deep);">SECTION 14 // CONTACT</div>
+          <div class="section-title">Contact Us</div>
+        </div>
+      </div>
+      <p>If you have any questions about these terms or wish to report a violation, we welcome you to contact us:</p>
+      <a href="mailto:support@sweetoraquiz.app" class="email-link">support@sweetoraquiz.app</a>
+      <p style="margin-top:14px; font-size:0.82rem; color:var(--text-disabled);">For the full privacy policy, please visit the <a href="privacy_policy.html">Privacy Policy page</a>.</p>
+    </div>
+    </div>
+
+  </div><!-- end #en-content -->
+
+  <div class="footer">
+    © 2026 <span class="brand">Sweetora Quiz</span> · ALL RIGHTS RESERVED
+  </div>
+
+</div><!-- end .main -->
+
+<script>
+function showArabic() {
+  document.getElementById('ar-content').style.display = 'block';
+  document.getElementById('en-content').style.display = 'none';
+  document.getElementById('ar-btn').className = 'lang-btn active';
+  document.getElementById('en-btn').className = 'lang-btn inactive';
+  document.documentElement.lang = 'ar';
+  document.documentElement.dir = 'rtl';
+  document.getElementById('main-title').textContent = 'شروط الاستخدام';
+  document.getElementById('main-subtitle').textContent = 'القواعد التي تحكم استخدامك لتطبيق Sweetora Quiz';
+  document.getElementById('main-badge').textContent = 'آخر تحديث: يوليو 2026';
+}
+
+function showEnglish() {
+  document.getElementById('ar-content').style.display = 'none';
+  document.getElementById('en-content').style.display = 'block';
+  document.getElementById('ar-btn').className = 'lang-btn inactive';
+  document.getElementById('en-btn').className = 'lang-btn active';
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
+  document.getElementById('main-title').textContent = 'Terms of Use';
+  document.getElementById('main-subtitle').textContent = 'The rules governing your use of the Sweetora Quiz app';
+  document.getElementById('main-badge').textContent = 'Last Updated: July 2026';
+}
+
+if ('IntersectionObserver' in window) {
+  const cards = document.querySelectorAll('.section-card, .contact-card, .accept-banner');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.05 });
+  cards.forEach(c => io.observe(c));
+}
+</script>
+</body>
+</html>
